@@ -1,0 +1,56 @@
+=== VERSION INFO ===
+Rails.version: "5.2.8.1"
+RUBY_VERSION: "2.7.6"
+RAILS_ENV: "development"
+
+=== LOAD DEFAULTS / APP CONFIG ===
+app class: "RailsVersionRepro::Application"
+config.cache_classes: false
+config.eager_load: false
+config.add_autoload_paths_to_load_path: <NoMethodError: undefined method `add_autoload_paths_to_load_path' for #<Rails::Application::Configuration:0x00005c51cd260a40>>
+
+=== ACTIVE RECORD KEY SETTINGS ===
+config.active_record.belongs_to_required_by_default: true
+config.active_record.has_many_inversing: nil
+config.active_record.automatic_scope_inversing: nil
+config.active_record.partial_inserts: nil
+config.active_record.partial_updates: nil
+config.active_record.cache_versioning: true
+config.active_record.collection_cache_versioning: nil
+config.active_record.time_zone_aware_attributes: nil
+config.active_record.default_timezone: nil
+config.active_record.yaml_column_permitted_classes: nil
+config.active_record.verify_foreign_keys_for_fixtures: nil
+config.active_record.sqlite3.represent_boolean_as_integer: nil
+
+=== ACTIVE SUPPORT KEY SETTINGS ===
+config.active_support.cache_format_version: nil
+config.active_support.deprecation: :log
+config.active_support.use_authenticated_message_encryption: true
+config.active_support.hash_digest_class: nil
+config.active_support.key_generator_hash_digest_class: nil
+
+=== ACTION CONTROLLER KEY SETTINGS ===
+config.action_controller.perform_caching: false
+config.action_controller.default_protect_from_forgery: true
+config.action_controller.forgery_protection_origin_check: true
+config.action_controller.allow_forgery_protection: nil
+
+=== ACTIVE JOB KEY SETTINGS ===
+config.active_job.queue_adapter: :async
+config.active_job.return_false_on_aborted_enqueue: nil
+
+=== FULL config.active_record DUMP ===
+config.active_record.method_missing: <ArgumentError: wrong number of arguments (given 0, expected 1+)>
+
+=== FULL config.active_support DUMP ===
+config.active_support.method_missing: <ArgumentError: wrong number of arguments (given 0, expected 1+)>
+
+=== FULL config.action_controller DUMP ===
+config.action_controller.method_missing: <ArgumentError: wrong number of arguments (given 0, expected 1+)>
+
+=== MODEL-LEVEL DEFAULTS / REFLECTION CHECKS ===
+--- ApplicationRecord ---
+ApplicationRecord.belongs_to_required_by_default: true
+ApplicationRecord.validators: []
+

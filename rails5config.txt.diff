@@ -1,0 +1,167 @@
+--- harness_rails5_config.txt	2026-03-26 15:40:08.770024316 -0400
++++ ../fms-rails5/real_rails5_config.txt	2026-03-26 15:41:36.368340905 -0400
+@@ -1,43 +1,43 @@
+ === VERSION INFO ===
+ Rails.version: "5.2.8.1"
+-RUBY_VERSION: "2.7.6"
++RUBY_VERSION: "2.6.1"
+ RAILS_ENV: "development"
+ 
+ === LOAD DEFAULTS / APP CONFIG ===
+-app class: "RailsVersionRepro::Application"
++app class: "Fms::Application"
+ config.cache_classes: false
+ config.eager_load: false
+-config.add_autoload_paths_to_load_path: <NoMethodError: undefined method `add_autoload_paths_to_load_path' for #<Rails::Application::Configuration:0x00005c51cd260a40>>
++config.add_autoload_paths_to_load_path: <NoMethodError: undefined method `add_autoload_paths_to_load_path' for #<Rails::Application::Configuration:0x0000653968b34e60>>
+ 
+ === ACTIVE RECORD KEY SETTINGS ===
+-config.active_record.belongs_to_required_by_default: true
++config.active_record.belongs_to_required_by_default: false
+ config.active_record.has_many_inversing: nil
+ config.active_record.automatic_scope_inversing: nil
+ config.active_record.partial_inserts: nil
+ config.active_record.partial_updates: nil
+-config.active_record.cache_versioning: true
++config.active_record.cache_versioning: nil
+ config.active_record.collection_cache_versioning: nil
+ config.active_record.time_zone_aware_attributes: nil
+ config.active_record.default_timezone: nil
+-config.active_record.yaml_column_permitted_classes: nil
++config.active_record.yaml_column_permitted_classes: [ActiveSupport::TimeWithZone, ActiveSupport::HashWithIndifferentAccess, Symbol, Time, Date, ActiveSupport::TimeZone, BigDecimal]
+ config.active_record.verify_foreign_keys_for_fixtures: nil
+-config.active_record.sqlite3.represent_boolean_as_integer: nil
++config.active_record.sqlite3.represent_boolean_as_integer: true
+ 
+ === ACTIVE SUPPORT KEY SETTINGS ===
+ config.active_support.cache_format_version: nil
+ config.active_support.deprecation: :log
+-config.active_support.use_authenticated_message_encryption: true
++config.active_support.use_authenticated_message_encryption: nil
+ config.active_support.hash_digest_class: nil
+ config.active_support.key_generator_hash_digest_class: nil
+ 
+ === ACTION CONTROLLER KEY SETTINGS ===
+-config.action_controller.perform_caching: false
+-config.action_controller.default_protect_from_forgery: true
+-config.action_controller.forgery_protection_origin_check: true
++config.action_controller.perform_caching: true
++config.action_controller.default_protect_from_forgery: nil
++config.action_controller.forgery_protection_origin_check: false
+ config.action_controller.allow_forgery_protection: nil
+ 
+ === ACTIVE JOB KEY SETTINGS ===
+-config.active_job.queue_adapter: :async
++config.active_job.queue_adapter: :sidekiq
+ config.active_job.return_false_on_aborted_enqueue: nil
+ 
+ === FULL config.active_record DUMP ===
+@@ -51,6 +51,107 @@
+ 
+ === MODEL-LEVEL DEFAULTS / REFLECTION CHECKS ===
+ --- ApplicationRecord ---
+-ApplicationRecord.belongs_to_required_by_default: true
++ApplicationRecord.belongs_to_required_by_default: false
+ ApplicationRecord.validators: []
+ 
++--- Event ---
++Event.belongs_to_required_by_default: false
++Event.validators: [["ActiveRecord::Validations::PresenceValidator", [:facility], {}]]
++Event association tenant_signature_request: {:macro=>:has_one, :class_name=>"SignatureRequest", :options=>{:class_name=>"SignatureRequest", :foreign_key=>:event_id}, :polymorphic=>nil, :foreign_key=>:event_id, :inverse_of=>nil, :validate=>false}
++Event association created_by: {:macro=>:belongs_to, :class_name=>"CreatedBy", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"created_by_id", :inverse_of=>nil, :validate=>false}
++Event association updated_by: {:macro=>:belongs_to, :class_name=>"UpdatedBy", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"updated_by_id", :inverse_of=>nil, :validate=>false}
++Event association unit: {:macro=>:belongs_to, :class_name=>"Unit", :options=>{:touch=>true, :inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"unit_id", :inverse_of=>:events, :validate=>false}
++Event association tenant: {:macro=>:belongs_to, :class_name=>"Tenant", :options=>{:touch=>true, :inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"tenant_id", :inverse_of=>:events, :validate=>true}
++Event association facility: {:macro=>:belongs_to, :class_name=>"Facility", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"facility_id", :inverse_of=>:events, :validate=>false}
++Event association ledger_delinquency: {:macro=>:belongs_to, :class_name=>"LedgerDelinquency", :options=>{}, :polymorphic=>nil, :foreign_key=>"ledger_delinquency_id", :inverse_of=>nil, :validate=>false}
++Event association company: {:macro=>:has_one, :class_name=>"Company", :options=>{:through=>:facility}, :polymorphic=>nil, :foreign_key=>"company_id", :inverse_of=>nil, :validate=>false}
++Event association rate_applied_action: {:macro=>:has_one, :class_name=>"RateAppliedAction", :options=>{:inverse_of=>:related_event, :foreign_key=>:related_event_id}, :polymorphic=>nil, :foreign_key=>:related_event_id, :inverse_of=>:related_event, :validate=>false}
++Event association payment_reconciliation: {:macro=>:has_one, :class_name=>"PaymentReconciliation", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>nil, :validate=>false}
++Event association source: {:macro=>:belongs_to, :class_name=>"Source", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"source_id", :inverse_of=>:events, :validate=>false}
++Event association parent_event: {:macro=>:belongs_to, :class_name=>"Event", :options=>{:class_name=>"Event"}, :polymorphic=>nil, :foreign_key=>"parent_event_id", :inverse_of=>nil, :validate=>false}
++Event association ledger: {:macro=>:belongs_to, :class_name=>"Ledger", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"ledger_id", :inverse_of=>:events, :validate=>false}
++Event association lead: {:macro=>:belongs_to, :class_name=>"Lead", :options=>{:inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"lead_id", :inverse_of=>:events, :validate=>true}
++Event association attachment: {:macro=>:belongs_to, :class_name=>"Attachment", :options=>{}, :polymorphic=>nil, :foreign_key=>"attachment_id", :inverse_of=>nil, :validate=>false}
++Event association support_case: {:macro=>:belongs_to, :class_name=>"SupportCase", :options=>{:inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"support_case_id", :inverse_of=>:events, :validate=>true}
++Event association related_object: {:macro=>:belongs_to, :class_name=>"RelatedObject", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"related_object_id", :inverse_of=>nil, :validate=>false}
++Event association event_batch_memberships: {:macro=>:has_many, :class_name=>"EventBatchMembership", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association event_batches: {:macro=>:has_many, :class_name=>"EventBatch", :options=>{:through=>:event_batch_memberships}, :polymorphic=>nil, :foreign_key=>"event_batch_id", :inverse_of=>nil, :validate=>true}
++Event association event_documents: {:macro=>:has_many, :class_name=>"EventDocument", :options=>{:inverse_of=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association notes: {:macro=>:has_many, :class_name=>"Note", :options=>{:inverse_of=>:event, :as=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association credit_items: {:macro=>:has_many, :class_name=>"CreditItem", :options=>{:inverse_of=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association event_action_items: {:macro=>:has_many, :class_name=>"EventActionItem", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association emails: {:macro=>:has_many, :class_name=>"Email", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association snail_mails: {:macro=>:has_many, :class_name=>"SnailMail", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association smses: {:macro=>:has_many, :class_name=>"SMS", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association transactions: {:macro=>:has_many, :class_name=>"Transaction", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++Event association attachments: {:macro=>:has_many, :class_name=>"Attachment", :options=>{:inverse_of=>:attachable_event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:attachable_event, :validate=>true}
++Event association linked_documents: {:macro=>:has_many, :class_name=>"LinkedDocument", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++
++--- SMSEvent ---
++SMSEvent.belongs_to_required_by_default: false
++SMSEvent.validators: [["ActiveRecord::Validations::PresenceValidator", [:facility], {}], ["ActiveRecord::Validations::PresenceValidator", [:sms], {}]]
++SMSEvent association tenant_signature_request: {:macro=>:has_one, :class_name=>"SignatureRequest", :options=>{:class_name=>"SignatureRequest", :foreign_key=>:event_id}, :polymorphic=>nil, :foreign_key=>:event_id, :inverse_of=>nil, :validate=>false}
++SMSEvent association created_by: {:macro=>:belongs_to, :class_name=>"CreatedBy", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"created_by_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association updated_by: {:macro=>:belongs_to, :class_name=>"UpdatedBy", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"updated_by_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association unit: {:macro=>:belongs_to, :class_name=>"Unit", :options=>{:touch=>true, :inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"unit_id", :inverse_of=>:events, :validate=>false}
++SMSEvent association tenant: {:macro=>:belongs_to, :class_name=>"Tenant", :options=>{:touch=>true, :inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"tenant_id", :inverse_of=>:events, :validate=>true}
++SMSEvent association facility: {:macro=>:belongs_to, :class_name=>"Facility", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"facility_id", :inverse_of=>:events, :validate=>false}
++SMSEvent association ledger_delinquency: {:macro=>:belongs_to, :class_name=>"LedgerDelinquency", :options=>{}, :polymorphic=>nil, :foreign_key=>"ledger_delinquency_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association company: {:macro=>:has_one, :class_name=>"Company", :options=>{:through=>:facility}, :polymorphic=>nil, :foreign_key=>"company_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association rate_applied_action: {:macro=>:has_one, :class_name=>"RateAppliedAction", :options=>{:inverse_of=>:related_event, :foreign_key=>:related_event_id}, :polymorphic=>nil, :foreign_key=>:related_event_id, :inverse_of=>:related_event, :validate=>false}
++SMSEvent association payment_reconciliation: {:macro=>:has_one, :class_name=>"PaymentReconciliation", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association source: {:macro=>:belongs_to, :class_name=>"Source", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"source_id", :inverse_of=>:events, :validate=>false}
++SMSEvent association parent_event: {:macro=>:belongs_to, :class_name=>"Event", :options=>{:class_name=>"Event"}, :polymorphic=>nil, :foreign_key=>"parent_event_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association ledger: {:macro=>:belongs_to, :class_name=>"Ledger", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"ledger_id", :inverse_of=>:events, :validate=>false}
++SMSEvent association lead: {:macro=>:belongs_to, :class_name=>"Lead", :options=>{:inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"lead_id", :inverse_of=>:events, :validate=>true}
++SMSEvent association attachment: {:macro=>:belongs_to, :class_name=>"Attachment", :options=>{}, :polymorphic=>nil, :foreign_key=>"attachment_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association support_case: {:macro=>:belongs_to, :class_name=>"SupportCase", :options=>{:inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"support_case_id", :inverse_of=>:events, :validate=>true}
++SMSEvent association related_object: {:macro=>:belongs_to, :class_name=>"RelatedObject", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"related_object_id", :inverse_of=>nil, :validate=>false}
++SMSEvent association event_batch_memberships: {:macro=>:has_many, :class_name=>"EventBatchMembership", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association event_batches: {:macro=>:has_many, :class_name=>"EventBatch", :options=>{:through=>:event_batch_memberships}, :polymorphic=>nil, :foreign_key=>"event_batch_id", :inverse_of=>nil, :validate=>true}
++SMSEvent association event_documents: {:macro=>:has_many, :class_name=>"EventDocument", :options=>{:inverse_of=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association notes: {:macro=>:has_many, :class_name=>"Note", :options=>{:inverse_of=>:event, :as=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association credit_items: {:macro=>:has_many, :class_name=>"CreditItem", :options=>{:inverse_of=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association event_action_items: {:macro=>:has_many, :class_name=>"EventActionItem", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association emails: {:macro=>:has_many, :class_name=>"Email", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association snail_mails: {:macro=>:has_many, :class_name=>"SnailMail", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association smses: {:macro=>:has_many, :class_name=>"SMS", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association transactions: {:macro=>:has_many, :class_name=>"Transaction", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association attachments: {:macro=>:has_many, :class_name=>"Attachment", :options=>{:inverse_of=>:attachable_event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:attachable_event, :validate=>true}
++SMSEvent association linked_documents: {:macro=>:has_many, :class_name=>"LinkedDocument", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSEvent association sms: {:macro=>:belongs_to, :class_name=>"SMS", :options=>{:foreign_key=>:related_object_id, :foreign_type=>:related_object_type, :polymorphic=>true}, :polymorphic=>true, :foreign_key=>:related_object_id, :inverse_of=>nil, :validate=>false}
++
++--- SMSSentEvent ---
++SMSSentEvent.belongs_to_required_by_default: false
++SMSSentEvent.validators: [["ActiveRecord::Validations::PresenceValidator", [:facility], {}], ["ActiveRecord::Validations::PresenceValidator", [:sms], {}]]
++SMSSentEvent association tenant_signature_request: {:macro=>:has_one, :class_name=>"SignatureRequest", :options=>{:class_name=>"SignatureRequest", :foreign_key=>:event_id}, :polymorphic=>nil, :foreign_key=>:event_id, :inverse_of=>nil, :validate=>false}
++SMSSentEvent association created_by: {:macro=>:belongs_to, :class_name=>"CreatedBy", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"created_by_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association updated_by: {:macro=>:belongs_to, :class_name=>"UpdatedBy", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"updated_by_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association unit: {:macro=>:belongs_to, :class_name=>"Unit", :options=>{:touch=>true, :inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"unit_id", :inverse_of=>:events, :validate=>false}
++SMSSentEvent association tenant: {:macro=>:belongs_to, :class_name=>"Tenant", :options=>{:touch=>true, :inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"tenant_id", :inverse_of=>:events, :validate=>true}
++SMSSentEvent association facility: {:macro=>:belongs_to, :class_name=>"Facility", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"facility_id", :inverse_of=>:events, :validate=>false}
++SMSSentEvent association ledger_delinquency: {:macro=>:belongs_to, :class_name=>"LedgerDelinquency", :options=>{}, :polymorphic=>nil, :foreign_key=>"ledger_delinquency_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association company: {:macro=>:has_one, :class_name=>"Company", :options=>{:through=>:facility}, :polymorphic=>nil, :foreign_key=>"company_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association rate_applied_action: {:macro=>:has_one, :class_name=>"RateAppliedAction", :options=>{:inverse_of=>:related_event, :foreign_key=>:related_event_id}, :polymorphic=>nil, :foreign_key=>:related_event_id, :inverse_of=>:related_event, :validate=>false}
++SMSSentEvent association payment_reconciliation: {:macro=>:has_one, :class_name=>"PaymentReconciliation", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association source: {:macro=>:belongs_to, :class_name=>"Source", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"source_id", :inverse_of=>:events, :validate=>false}
++SMSSentEvent association parent_event: {:macro=>:belongs_to, :class_name=>"Event", :options=>{:class_name=>"Event"}, :polymorphic=>nil, :foreign_key=>"parent_event_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association ledger: {:macro=>:belongs_to, :class_name=>"Ledger", :options=>{:inverse_of=>:events}, :polymorphic=>nil, :foreign_key=>"ledger_id", :inverse_of=>:events, :validate=>false}
++SMSSentEvent association lead: {:macro=>:belongs_to, :class_name=>"Lead", :options=>{:inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"lead_id", :inverse_of=>:events, :validate=>true}
++SMSSentEvent association attachment: {:macro=>:belongs_to, :class_name=>"Attachment", :options=>{}, :polymorphic=>nil, :foreign_key=>"attachment_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association support_case: {:macro=>:belongs_to, :class_name=>"SupportCase", :options=>{:inverse_of=>:events, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"support_case_id", :inverse_of=>:events, :validate=>true}
++SMSSentEvent association related_object: {:macro=>:belongs_to, :class_name=>"RelatedObject", :options=>{:polymorphic=>true}, :polymorphic=>true, :foreign_key=>"related_object_id", :inverse_of=>nil, :validate=>false}
++SMSSentEvent association event_batch_memberships: {:macro=>:has_many, :class_name=>"EventBatchMembership", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association event_batches: {:macro=>:has_many, :class_name=>"EventBatch", :options=>{:through=>:event_batch_memberships}, :polymorphic=>nil, :foreign_key=>"event_batch_id", :inverse_of=>nil, :validate=>true}
++SMSSentEvent association event_documents: {:macro=>:has_many, :class_name=>"EventDocument", :options=>{:inverse_of=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association notes: {:macro=>:has_many, :class_name=>"Note", :options=>{:inverse_of=>:event, :as=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association credit_items: {:macro=>:has_many, :class_name=>"CreditItem", :options=>{:inverse_of=>:event, :autosave=>true}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association event_action_items: {:macro=>:has_many, :class_name=>"EventActionItem", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association emails: {:macro=>:has_many, :class_name=>"Email", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association snail_mails: {:macro=>:has_many, :class_name=>"SnailMail", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association smses: {:macro=>:has_many, :class_name=>"SMS", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association transactions: {:macro=>:has_many, :class_name=>"Transaction", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association attachments: {:macro=>:has_many, :class_name=>"Attachment", :options=>{:inverse_of=>:attachable_event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:attachable_event, :validate=>true}
++SMSSentEvent association linked_documents: {:macro=>:has_many, :class_name=>"LinkedDocument", :options=>{:inverse_of=>:event}, :polymorphic=>nil, :foreign_key=>"event_id", :inverse_of=>:event, :validate=>true}
++SMSSentEvent association sms: {:macro=>:belongs_to, :class_name=>"SMS", :options=>{:foreign_key=>:related_object_id, :foreign_type=>:related_object_type, :polymorphic=>true}, :polymorphic=>true, :foreign_key=>:related_object_id, :inverse_of=>nil, :validate=>false}
++

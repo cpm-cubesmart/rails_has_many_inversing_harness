@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "===================="
+echo "RSpec Rails 5"
+echo "===================="
+"${SCRIPT_DIR}/rspec5" "$@"
+
+echo
+echo "===================="
+echo "RSpec Rails 6"
+echo "===================="
+"${SCRIPT_DIR}/rspec6" "$@"

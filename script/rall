@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "===================="
+echo "Running Rails 5"
+echo "===================="
+"${SCRIPT_DIR}/rails5" "$@" || echo "Rails 5 FAILED"
+
+echo
+echo "===================="
+echo "Running Rails 6"
+echo "===================="
+"${SCRIPT_DIR}/rails6" "$@" || echo "Rails 6 FAILED"

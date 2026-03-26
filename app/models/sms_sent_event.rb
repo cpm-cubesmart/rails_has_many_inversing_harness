@@ -1,0 +1,2 @@
+class SMSSentEvent < SMSEvent
+end

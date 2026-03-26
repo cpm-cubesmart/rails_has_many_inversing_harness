@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export BUNDLE_GEMFILE=Gemfile.rails5
+bundle exec rspec "$@"
