@@ -1,2 +1,0 @@
-class SMSSentEvent < SMSEvent
-end

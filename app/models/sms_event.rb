@@ -1,3 +1,0 @@
-class SMSEvent < Event
-
-end

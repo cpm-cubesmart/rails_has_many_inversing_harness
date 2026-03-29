@@ -10,37 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_03_26_204003) do
-
-  create_table "event_without_relateds", force: :cascade do |t|
-    t.string "type"
-    t.integer "sms_without_related_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["sms_without_related_id"], name: "index_event_without_relateds_on_sms_without_related_id"
-  end
+ActiveRecord::Schema.define(version: 2026_03_26_123906) do
 
   create_table "events", force: :cascade do |t|
-    t.string "type"
-    t.string "related_object_type"
-    t.integer "related_object_id"
+    t.string "name"
+    t.integer "sms_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["related_object_type", "related_object_id"], name: "index_events_on_related_object_type_and_related_object_id"
+    t.index ["sms_id"], name: "index_events_on_sms_id"
   end
 
-  create_table "sms", force: :cascade do |t|
+  create_table "smses", force: :cascade do |t|
+    t.string "name"
     t.integer "event_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["event_id"], name: "index_sms_on_event_id"
-  end
-
-  create_table "sms_without_relateds", force: :cascade do |t|
-    t.integer "event_without_related_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["event_without_related_id"], name: "index_sms_without_relateds_on_event_without_related_id"
+    t.index ["event_id"], name: "index_smses_on_event_id"
   end
 
 end

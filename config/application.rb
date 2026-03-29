@@ -17,6 +17,8 @@ require "rails/test_unit/railtie"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+require_relative '../harness_scenario.rb'
+
 module RailsVersionRepro
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
@@ -32,8 +34,11 @@ module RailsVersionRepro
 
     config.active_record.belongs_to_required_by_default = false
 
-    if Rails::VERSION::MAJOR >= 6
+    if HarnessScenario.has_many_inversing?
+      puts "Application: config.active_record.has_many_inversing set TRUE"
       config.active_record.has_many_inversing = true
+    else
+      puts "Application: config.active_record.has_many_inversing not set"
     end
 
     # if config.active_record.respond_to?(:has_many_inversing=)
