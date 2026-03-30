@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_03_26_123906) do
+ActiveRecord::Schema.define(version: 2026_03_30_172659) do
 
   create_table "events", force: :cascade do |t|
     t.string "name"
@@ -18,6 +18,13 @@ ActiveRecord::Schema.define(version: 2026_03_26_123906) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["sms_id"], name: "index_events_on_sms_id"
+  end
+
+  create_table "invoices", force: :cascade do |t|
+    t.integer "parent_invoice_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["parent_invoice_id"], name: "index_invoices_on_parent_invoice_id"
   end
 
   create_table "smses", force: :cascade do |t|
