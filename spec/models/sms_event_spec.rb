@@ -109,30 +109,3 @@ RSpec.describe 'association behavior' do
     end
   end
 end
-__END__
-
-    context "after the record is saved" do
-      it "should maintain circular relations" do
-        object_ids = []
-        ActiveRecord::Base.transaction do
-          event = Event.new(name: "EVENT1", sms: sms)
-
-          sms.event = event
-
-          aggregate_failures "pre-save sms should be valid and have matching event object_id" do
-            expect(sms.event.object_id).to eq event.object_id
-          end
-
-          event.save!
-
-          aggregate_failures "post-save sms.event and sent_event should have same object_id" do
-            expect(sms).to have_attributes(name: "SMS1", event: event)
-            expect(event).to have_attributes(name: "EVENT1")
-
-            expect(sms.event).to have_attributes(name: "EVENT1", sms: sms)
-          end
-        end
-      end
-    end
-  end
-end
