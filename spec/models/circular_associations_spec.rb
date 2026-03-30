@@ -1,4 +1,3 @@
-# spec/models/association_spec.rb
 require 'rails_helper'
 require 'pry'
 
